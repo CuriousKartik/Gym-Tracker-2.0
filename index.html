@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<title>GymTrack</title>
+
+<!-- PWA / Add-to-Home-Screen -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1C1C1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GymTrack">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="gate">
+  <div class="card-scan" style="max-width:420px;">
+    <div class="gate-eyebrow">GymTrack</div>
+    <h1 class="gate-title display">Welcome</h1>
+    <div class="gate-note" style="margin:0 0 22px;">Sign in to the gym owner desk.</div>
+
+    <a href="admin.html" class="btn" style="text-decoration:none; margin-bottom:12px;">🛠 Admin / Gym Owner Desk</a>
+    <div class="gate-note" style="margin:6px 0 0;">Revenue dashboard, member management, check-ins &amp; QR verification.</div>
+  </div>
+</div>
+
+<script src="pwa-install.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

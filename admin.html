@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<title>GymTrack — Admin Desk</title>
+
+<!-- PWA / Add-to-Home-Screen -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1C1C1E">
+
+<!-- iOS-specific: makes it launch full-screen like a native app -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GymTrack">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+  // Resilient multi-CDN script loader for the QR libraries. If the primary
+  // CDN is blocked, slow, or briefly down, we automatically try the next
+  // mirror instead of leaving the scanner dead for the whole session.
+  function loadScriptFallback(urls, globalName){
+    return new Promise((resolve) => {
+      let i = 0;
+      function tryNext(){
+        if(typeof window[globalName] !== 'undefined'){ resolve(true); return; }
+        if(i >= urls.length){ resolve(false); return; }
+        const url = urls[i++];
+        const s = document.createElement('script');
+        s.src = url;
+        s.onload = () => resolve(true);
+        s.onerror = tryNext;
+        document.head.appendChild(s);
+      }
+      tryNext();
+    });
+  }
+  window.__jsQRUrls = [
+    'https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.js',
+    'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
+    'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'
+  ];
+  window.__qrcodeUrls = [
+    'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
+    'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',
+    'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js'
+  ];
+  window.__loadJsQR = () => loadScriptFallback(window.__jsQRUrls, 'jsQR');
+  window.__loadQRCode = () => loadScriptFallback(window.__qrcodeUrls, 'QRCode');
+  // Kick off loading in the background right away so the libraries are
+  // usually already warm by the time the admin opens the scanner.
+  window.__loadJsQR();
+  window.__loadQRCode();
+</script>
+<script src="pwa-install.js"></script>
+<script src="admin.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
